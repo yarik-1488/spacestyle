@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space&Style | Дизайн интерьера</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a2a;
+            color: #fff;
+        }
+
+        /* Яркий градиентный фон */
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+
+        /* Навигация */
+        nav {
+            background: rgba(0,0,0,0.9);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f093fb;
+        }
+
+        /* Секции */
+        section {
+            padding: 100px 5% 60px;
+            min-height: 100vh;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: #ff4757;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Услуги */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Портфолио */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .portfolio-info {
+            padding: 1rem;
+        }
+
+        /* Форма */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            font-size: 1rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .success-message {
+            background: #4caf50;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* Футер */
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav { flex-direction: column; gap: 1rem; }
+            .nav-links { justify-content: center; }
+            section { padding-top: 140px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">✨ SPACE&STYLE</div>
+        <div class="nav-links">
+            <a href="#home">Главная</a>
+            <a href="#services">Услуги</a>
+            <a href="portfolio.html">Портфолио</a>
+            <a href="#contact">Контакты</a>
+        </div>
+    </nav>
+
+    <!-- Главный экран -->
+    <section id="home" class="hero">
+        <h1>Дизайн интерьера,<br>который вдохновляет</h1>
+        <p>Создаём пространство вашей мечты. Индивидуально. Стильно. Функционально.</p>
+        <div>
+            <a href="#form-section" class="btn">🔥 Оставить заявку</a>
+            <a href="portfolio.html" class="btn btn-outline">📸 Смотреть портфолио</a>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services">
+        <h2>Наши услуги</h2>
+        <div class="section-subtitle">Воплотим любую вашу идею в жизнь</div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏠</div>
+                <h3>Дизайн-проект</h3>
+                <p>Полный пакет документации, планировки и 3D-визуализации</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🖌️</div>
+                <h3>Авторский надзор</h3>
+                <p>Контроль ремонта и подбор материалов под ключ</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📐</div>
+                <h3>3D-визуализация</h3>
+                <p>Реалистичные рендеры вашего будущего интерьера</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛋️</div>
+                <h3>Комплектация</h3>
+                <p>Подбор мебели, света и декора под бюджет</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма заявки -->
+    <section id="form-section">
+        <h2>Оставьте заявку</h2>
+        <div class="section-subtitle">И получите бесплатную консультацию в течение 24 часов</div>
+        <div class="form-container">
+            <form id="contactForm" action="https://formspree.io/f/xvgpzgwn" method="POST">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Телефон" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" placeholder="Расскажите о вашем проекте (площадь, стиль, бюджет)"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Отправить заявку ✨</button>
+                <div id="successMessage" class="success-message">✅ Заявка отправлена! Мы свяжемся с вами.</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact">
+        <h2>Контакты</h2>
+        <div class="form-container" style="text-align: center;">
+            <p>📞 +7 (999) 123-45-67</p>
+            <p>📧 hello@spacestyle.ru</p>
+            <p>📱 Telegram / WhatsApp: @space_style_design</p>
+            <p>📍 Москва, ул. Тверская 15, офис 304</p>
+            <div style="margin-top: 2rem;">
+                <a href="#" class="btn">Telegram</a>
+                <a href="#" class="btn btn-outline">WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Space&Style — Дизайн интерьеров. Ваш идеальный дом начинается здесь.</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const successMsg = document.getElementById('successMessage');
+        
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                
+                if (response.ok) {
+                    successMsg.style.display = 'block';
+                    form.reset();
+                    setTimeout(() => { successMsg.style.display = 'none'; }, 5000);
+                } else {
+                    alert('Ошибка. Попробуйте позже или напишите нам в Telegram');
+                }
+            } catch (error) {
+                alert('Ошибка отправки. Напишите нам в Telegram: @space_style_design');
+            }
+        });
+    </script>
+</body>
+</html>

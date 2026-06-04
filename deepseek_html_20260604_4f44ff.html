@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио | Space&Style</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a2a, #1a1a3a);
+            color: white;
+        }
+        nav {
+            background: rgba(0,0,0,0.9);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo { font-size: 1.8rem; font-weight: bold; background: linear-gradient(45deg, #f093fb, #f5576c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; transition: 0.3s; }
+        .nav-links a:hover { color: #f093fb; }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            padding: 4rem 5%;
+        }
+        .portfolio-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .portfolio-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+        .portfolio-img {
+            height: 250px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        .portfolio-info { padding: 1.5rem; }
+        h1 { text-align: center; padding-top: 2rem; font-size: 2.5rem; }
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 1rem;
+        }
+        footer { background: #000; text-align: center; padding: 2rem; color: #888; }
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 1rem; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">✨ SPACE&STYLE</div>
+        <div class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="index.html#services">Услуги</a>
+            <a href="portfolio.html">Портфолио</a>
+            <a href="index.html#contact">Контакты</a>
+        </div>
+    </nav>
+
+    <h1>🏆 Наши работы</h1>
+    <div class="portfolio-grid">
+        <div class="portfolio-card">
+            <div class="portfolio-img">🏙️</div>
+            <div class="portfolio-info">
+                <h3>Квартира на Тверской</h3>
+                <p>Современный минимализм | 85 м² | 2025</p>
+            </div>
+        </div>
+        <div class="portfolio-card">
+            <div class="portfolio-img">🌿</div>
+            <div class="portfolio-info">
+                <h3>Загородный дом в стиле эко</h3>
+                <p>Натуральные материалы, панорамные окна | 180 м²</p>
+            </div>
+        </div>
+        <div class="portfolio-card">
+            <div class="portfolio-img">🎨</div>
+            <div class="portfolio-info">
+                <h3>Лофт студия в центре</h3>
+                <p>Кирпичная кладка, металл, акцентный цвет | 60 м²</p>
+            </div>
+        </div>
+        <div class="portfolio-card">
+            <div class="portfolio-img">✨</div>
+            <div class="portfolio-info">
+                <h3>Скандинавский стиль</h3>
+                <p>Светлые тона, уют, функциональность | 92 м²</p>
+            </div>
+        </div>
+        <div class="portfolio-card">
+            <div class="portfolio-img">🌸</div>
+            <div class="portfolio-info">
+                <h3>Богемный шик</h3>
+                <p>Растения, текстиль, винтаж | 110 м²</p>
+            </div>
+        </div>
+        <div class="portfolio-card">
+            <div class="portfolio-img">⚡</div>
+            <div class="portfolio-info">
+                <h3>Хай-тек апартаменты</h3>
+                <p>Умный дом, стекло, технологии | 120 м²</p>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin: 2rem 0;">
+        <a href="index.html#form-section" class="btn">🔥 Хочу так же — оставить заявку</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Space&Style — Дизайн интерьеров. Превращаем мечты в реальность</p>
+    </footer>
+</body>
+</html>
